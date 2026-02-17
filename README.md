@@ -1,70 +1,125 @@
-# Getting Started with Create React App
+# React CRUD Application – User Management
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a React-based CRUD (Create, Read, Update, Delete) application for managing user data. It is designed with extensibility in mind, allowing new fields to be added with minimal code changes.
 
-## Available Scripts
+## Live Demo
 
-In the project directory, you can run:
+https://storied-meerkat-25fb30.netlify.app/
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Create User
+- View All Users
+- Update User
+- Delete User
+- Form Validation
+- Configuration-driven form rendering (extensible architecture)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- React
+- react-hook-form (form handling & validation)
+- JSON-server (mock API)
+- CSS / Bootstrap (if used)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Setup Instructions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository:
+   
+   git clone https://github.com/Pratibha-Ravikumara/user-crud-app.git
+2. Navigate to the project folder:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   cd user-crud-app
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Install dependencies:
 
-### `npm run eject`
+   npm install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Start the React application:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   npm start
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The app will run at:
+http://localhost:3000
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Mock API Setup (JSON Server)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. Start the mock API server:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+   npx json-server --watch db.json --port 3001
 
-### Code Splitting
+2. API Base URL:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+   http://localhost:3001/users
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Available Endpoints:
 
-### Making a Progressive Web App
+- GET /users
+- POST /users
+- PUT /users/:id
+- DELETE /users/:id
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## Extensibility – How to Add New Fields
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Form fields are defined in a configuration file:
 
-### Deployment
+src/config/UserSchema.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+To add a new field:
 
-### `npm run build` fails to minify
+1. Open UserSchema.js
+2. Add a new field object inside the userFields array:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+{
+  name: "dateOfBirth",
+  label: "Date of Birth",
+  type: "date",
+  required: true
+}
+
+The form UI automatically renders the new field because it is generated dynamically using configuration mapping.
+
+No changes are required in:
+- UserForm component
+- UserTable component
+- API service logic
+
+This ensures minimal code changes and future scalability.
+
+---
+
+## Architecture Overview
+
+- Configuration-driven dynamic form rendering
+- Separation of API logic into a service layer
+- Modular and reusable components
+- Validation handled using react-hook-form
+- Clean separation of concerns
+
+---
+
+## Assumptions
+
+- API follows RESTful conventions
+- Email must be in valid format
+- Phone number must contain numeric characters
+- Each user has a unique ID
+- JSON-server is used for local development testing
+
+---
+
+## Deployment
+
+The application is deployed using Netlify.
+
+Live URL:
+https://storied-meerkat-25fb30.netlify.app/
+
+
